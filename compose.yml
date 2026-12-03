@@ -1,0 +1,19 @@
+
+services:
+  strata-downloader:
+    build: .
+    container_name: strata-downloader
+    restart: unless-stopped
+
+    volumes:
+      - ./config:/root/.config
+      - ./downloads:/downloads
+      - ./library:/library
+      - ./scripts:/app/scripts
+
+    environment:
+      MODEL_STAGING: /downloads
+      MODEL_LIBRARY: /library
+
+    stdin_open: true
+    tty: true
